@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>OBSCURA — One Camera, Four Decades</title>
+<meta name="description" content="OBSCURA is a camera brand concept. One camera, four decades: pick a year — 1977, 1989, 2004 or 2026 — and watch the camera, its specs and its photographs change." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1EA;
+    --ink:#141310;
+    --muted:#6E6A5E;
+    --line:#D9D3C4;
+    --accent:#C97A1E;
+    --accent-ink:#141310;
+    --stage:#E9E2D2;
+    --radius:18px;
+  }
+  body[data-era="1989"]{ --paper:#FFF6EC; --stage:#FFE9D6; --line:#F0D9BE; --accent:#E8321E; }
+  body[data-era="2004"]{ --paper:#EEF1F5; --stage:#DFE7F0; --line:#C9D4E2; --accent:#2563C9; }
+  body[data-era="2026"]{ --paper:#F5F5F3; --stage:#E8E8E4; --line:#D8D8D2; --accent:#141310; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    transition:background .5s ease;
+  }
+  a{color:inherit}
+  button{font:inherit}
+  ::selection{background:var(--accent); color:#fff}
+  .wrap{width:min(1240px, calc(100% - 40px)); margin:0 auto}
+  @media(max-width:560px){ .wrap{width:calc(100% - 32px)} }
+
+  /* TOP BAR */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    transition:background .5s ease, border-color .5s ease;
+  }
+  .topbar-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:58px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; letter-spacing:.14em; font-size:15px}
+  .brand .dot{width:11px; height:11px; border-radius:50%; background:var(--accent); flex:0 0 auto; transition:background .5s ease}
+  .brand small{font-family:"JetBrains Mono", monospace; font-weight:500; letter-spacing:.08em; color:var(--muted); font-size:11px}
+  .top-links{display:flex; gap:4px; align-items:center}
+  .top-links a{font-size:13px; font-weight:600; color:var(--muted); text-decoration:none; padding:10px 12px; border-radius:999px; min-height:44px; display:inline-flex; align-items:center}
+  .top-links a:hover{color:var(--ink); background:rgba(0,0,0,.05)}
+  @media(max-width:640px){ .top-links a.hide-sm{display:none} }
+  .concept-chip{font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.1em; border:1px solid var(--line); padding:6px 10px; border-radius:999px; color:var(--muted); text-transform:uppercase}
+
+  /* HERO */
+  .hero{padding:58px 0 8px}
+  @media(max-width:640px){ .hero{padding:38px 0 4px} }
+  .kicker{font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:700; transition:color .5s ease}
+  .hero h1{
+    font-family:"Anton", "Archivo", sans-serif; font-weight:400;
+    font-size:clamp(3rem, 9.4vw, 7.4rem); line-height:.92; letter-spacing:.01em;
+    text-transform:uppercase; margin:16px 0 0; max-width:1020px;
+  }
+  .hero h1 .outline{color:transparent; -webkit-text-stroke:1.5px var(--ink)}
+  .hero h1 em{font-style:normal; color:var(--accent); transition:color .5s ease}
+  .sub{margin:22px 0 0; font-size:clamp(1.02rem, 2vw, 1.28rem); line-height:1.55; color:var(--muted); max-width:640px; font-weight:500}
+
+  /* YEAR SWITCHER */
+  .switcher{margin-top:38px}
+  .switcher-label{font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .years{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px}
+  @media(max-width:640px){ .years{grid-template-columns:repeat(2, 1fr)} }
+  .year-btn{
+    appearance:none; cursor:pointer; text-align:left;
+    background:transparent; border:1.5px solid var(--ink); border-radius:14px;
+    padding:14px 16px 12px; min-height:86px; color:var(--ink);
+    display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+    transition:background .25s ease, color .25s ease, border-color .25s ease, transform .15s ease;
+  }
+  .year-btn:hover{transform:translateY(-2px)}
+  .year-btn .y{font-family:"Anton", sans-serif; font-size:clamp(1.5rem, 3.4vw, 2.1rem); line-height:1; letter-spacing:.02em}
+  .year-btn .m{font-family:"JetBrains Mono", monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; opacity:.75}
+  .year-btn[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .year-btn[aria-pressed="true"] .y{color:var(--accent); transition:color .3s ease}
+  body[data-era="2026"] .year-btn[aria-pressed="true"] .y{color:#fff}
+
+  /* STAGE */
+  .stage{
+    margin-top:26px; background:var(--stage); border:1px solid var(--line); border-radius:var(--radius);
+    padding:clamp(18px, 3.4vw, 40px);
+    display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(20px, 3.4vw, 44px);
+    transition:background .5s ease, border-color .5s ease;
+  }
+  @media(max-width:860px){ .stage{grid-template-columns:1fr} }
+  .hero-frame{position:relative; border-radius:12px; overflow:hidden; background:#111; aspect-ratio:4/3.4}
+  @media(max-width:860px){ .hero-frame{aspect-ratio:4/3} }
+  .hero-frame img{width:100%; height:100%; object-fit:cover; display:block; transition:opacity .35s ease, transform .8s ease}
+  .hero-frame.swap img{opacity:0; transform:scale(1.03)}
+  .hero-tag{
+    position:absolute; left:14px; bottom:14px; z-index:2;
+    background:rgba(10,10,10,.82); color:#fff; border-radius:999px; padding:8px 14px;
+    font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    display:inline-flex; gap:8px; align-items:center;
+  }
+  .hero-tag b{color:#FFC24B; font-weight:700}
+  body[data-era="1989"] .hero-tag b{color:#FF7A5C}
+  body[data-era="2004"] .hero-tag b{color:#8FB6FF}
+  body[data-era="2026"] .hero-tag b{color:#fff}
+  .era-line{font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:700; transition:color .5s ease}
+  .model-name{
+    font-family:"Anton", sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:clamp(2.2rem, 5.2vw, 3.9rem); line-height:.98; margin:12px 0 0;
+  }
+  .tagline{font-size:clamp(1.05rem, 2vw, 1.3rem); font-weight:600; line-height:1.4; margin:14px 0 0}
+  .story{color:var(--muted); line-height:1.65; font-size:15.5px; margin:14px 0 0; max-width:52ch}
+  .specs{margin:26px 0 0; border-top:1px solid var(--line)}
+  .spec{display:grid; grid-template-columns:118px 1fr; gap:14px; padding:13px 0; border-bottom:1px solid var(--line); align-items:baseline}
+  .spec dt{font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0}
+  .spec dd{margin:0; font-weight:600; font-size:15.5px; line-height:1.45}
+  .fade-swap{transition:opacity .3s ease}
+  .fade-swap.swap{opacity:0}
+
+  /* GALLERY */
+  .gallery{padding:70px 0 10px}
+  .gallery h2, .lineup h2, .creed h2{
+    font-family:"Anton", sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:clamp(1.9rem, 5vw, 3.4rem); line-height:1; margin:10px 0 0;
+  }
+  .treatment{
+    margin:16px 0 0; font-size:clamp(1rem, 1.8vw, 1.18rem); line-height:1.55; color:var(--muted);
+    max-width:660px; font-weight:500;
+  }
+  .treatment b{color:var(--ink)}
+  .shots{display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:28px}
+  @media(max-width:960px){ .shots{grid-template-columns:repeat(2, 1fr)} }
+  @media(max-width:480px){ .shots{grid-template-columns:1fr} }
+  .shot{margin:0; border-radius:12px; overflow:hidden; background:#ddd; position:relative}
+  .shot .ph{aspect-ratio:4/5; overflow:hidden}
+  @media(max-width:480px){ .shot .ph{aspect-ratio:4/3} }
+  .shot img{width:100%; height:100%; object-fit:cover; display:block; transition:filter .7s ease}
+  .shot figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:26px 14px 12px;
+    background:linear-gradient(transparent, rgba(0,0,0,.72)); color:#fff;
+    font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    display:flex; justify-content:space-between; gap:8px;
+  }
+  /* Era treatments — the same four photographs, developed four ways */
+  body[data-era="1977"] .shot img{filter:sepia(.48) saturate(1.28) contrast(.9) brightness(1.07) blur(.4px)}
+  body[data-era="1977"] .shot{box-shadow:inset 0 0 0 6px #FBF7EC}
+  body[data-era="1989"] .shot img{filter:saturate(1.65) contrast(1.14) brightness(1.06) hue-rotate(-6deg)}
+  body[data-era="2004"] .shot img{filter:saturate(1.18) contrast(1.09) brightness(1.04) hue-rotate(6deg)}
+  body[data-era="2026"] .shot img{filter:saturate(1.02) contrast(1.03) brightness(1)}
+  .look-note{margin-top:14px; font-family:"JetBrains Mono", monospace; font-size:11.5px; letter-spacing:.08em; color:var(--muted); text-transform:uppercase}
+
+  /* LINEUP */
+  .lineup{padding:64px 0 10px}
+  .cards{display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:28px}
+  @media(max-width:960px){ .cards{grid-template-columns:repeat(2, 1fr)} }
+  @media(max-width:480px){ .cards{grid-template-columns:1fr} }
+  .card{
+    border:1.5px solid var(--line); border-radius:14px; padding:20px; background:transparent;
+    cursor:pointer; text-align:left; color:var(--ink); width:100%;
+    transition:border-color .25s ease, background .25s ease, transform .15s ease;
+  }
+  .card:hover{transform:translateY(-2px)}
+  .card .cy{font-family:"Anton", sans-serif; font-size:1.7rem; line-height:1}
+  .card .cm{font-weight:800; margin-top:10px; font-size:16px}
+  .card .cd{color:var(--muted); font-size:14px; line-height:1.55; margin-top:6px}
+  .card[aria-pressed="true"]{border-color:var(--ink); background:var(--stage)}
+
+  /* CREED */
+  .creed{padding:64px 0 76px}
+  .creed-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:28px}
+  @media(max-width:860px){ .creed-grid{grid-template-columns:1fr} }
+  .creed-item{border-top:2px solid var(--ink); padding-top:16px}
+  .creed-item .n{font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.16em; color:var(--accent); font-weight:700}
+  .creed-item h3{margin:8px 0 0; font-size:19px; font-weight:800}
+  .creed-item p{margin:8px 0 0; color:var(--muted); line-height:1.6; font-size:15px}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line); padding:34px 0 44px}
+  .foot{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:flex-start}
+  .foot .fb{font-weight:800; letter-spacing:.14em}
+  .foot p{color:var(--muted); font-size:13.5px; line-height:1.6; margin:8px 0 0; max-width:56ch}
+  .foot a{color:var(--ink); font-weight:700; text-decoration-color:var(--accent); text-underline-offset:3px}
+  .credits{font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.06em; color:var(--muted); line-height:1.7; max-width:420px}
+</style>
+</head>
+<body data-era="1977">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="dot"></span>OBSCURA <small>ONE CAMERA · FOUR DECADES</small></a>
+    <nav class="top-links">
+      <a href="#gallery" class="hide-sm">The Look</a>
+      <a href="#lineup" class="hide-sm">Lineup</a>
+      <span class="concept-chip">Concept</span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="kicker">Obscura Camera Works — A Concept in Four Acts</div>
+    <h1>One camera.<br><span class="outline">Four</span> <em>decades.</em></h1>
+    <p class="sub">Every era gets the camera it deserves — and every camera changes how its photographs look. Pick a year below and watch the machine, its specs and its pictures travel through time.</p>
+
+    <div class="switcher">
+      <div class="switcher-label"><span>Choose your year</span><span>The whole page re-develops</span></div>
+      <div class="years" role="group" aria-label="Choose a year">
+        <button class="year-btn" type="button" data-year="1977" aria-pressed="true"><span class="y">1977</span><span class="m">Instant One</span></button>
+        <button class="year-btn" type="button" data-year="1989" aria-pressed="false"><span class="y">1989</span><span class="m">Zoom 70</span></button>
+        <button class="year-btn" type="button" data-year="2004" aria-pressed="false"><span class="y">2004</span><span class="m">Pixel 410</span></button>
+        <button class="year-btn" type="button" data-year="2026" aria-pressed="false"><span class="y">2026</span><span class="m">One X</span></button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="hero-frame" id="heroFrame">
+        <img id="heroImg" src="https://images.pexels.com/photos/2254356/pexels-photo-2254356.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hand holding a black instant camera with a rainbow stripe in dramatic window light" />
+        <span class="hero-tag"><b id="tagYear">1977</b><span id="tagType">Instant film</span></span>
+      </div>
+      <div class="fade-swap" id="modelPanel">
+        <div class="era-line" id="eraLine">Act I — The Instant Age</div>
+        <h2 class="model-name" id="modelName">Obscura Instant One</h2>
+        <p class="tagline" id="tagline">The party starts when the print slides out.</p>
+        <p class="story" id="story">No lab, no waiting, no second chances. The Instant One turns a moment into an object in about a minute and a half — a warm, soft-edged print you can hand to the person standing next to you. Photography becomes a gift, not a file.</p>
+        <dl class="specs">
+          <div class="spec"><dt>Lens</dt><dd id="specLens">106mm f/14 fixed-focus, single-element plastic</dd></div>
+          <div class="spec"><dt>Film</dt><dd id="specCapture">Integral instant film — 10 prints per pack, develops in-hand</dd></div>
+          <div class="spec"><dt>Key feature</dt><dd id="specKey">A photograph you can hold before the song ends</dd></div>
+          <div class="spec"><dt>Body</dt><dd id="specBody">One button, a light sensor, and a rainbow stripe</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery wrap" id="gallery">
+    <div class="kicker">The Same World, Developed Four Ways</div>
+    <h2>Same scenes.<br>Different century of light.</h2>
+    <p class="treatment" id="treatment"><b>1977 — Warm instant-film look.</b> Honey highlights, lifted shadows and soft edges. The four photographs below are always the same; only the era developing them changes.</p>
+    <div class="shots" id="shots">
+      <figure class="shot">
+        <div class="ph"><img src="https://images.pexels.com/photos/5714770/pexels-photo-5714770.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Clear alpine stream flowing past a mossy boulder beneath pine-covered mountains" loading="lazy" /></div>
+        <figcaption><span>Alpine Water</span><span>Frame 01</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="ph"><img src="https://images.pexels.com/photos/4350223/pexels-photo-4350223.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Three friends laughing together at a cafe table by a large window" loading="lazy" /></div>
+        <figcaption><span>Cafe Laughter</span><span>Frame 02</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="ph"><img src="https://images.pexels.com/photos/18867525/pexels-photo-18867525.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Rain-soaked Tokyo street at night glowing with red neon signs and reflections" loading="lazy" /></div>
+        <figcaption><span>Neon Street</span><span>Frame 03</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="ph"><img src="https://images.pexels.com/photos/28942971/pexels-photo-28942971.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Top-down view of a latte with heart-shaped foam art beside a leather bag" loading="lazy" /></div>
+        <figcaption><span>Morning Coffee</span><span>Frame 04</span></figcaption>
+      </figure>
+    </div>
+    <p class="look-note" id="lookNote">Current development: Instant warmth — sepia base, lifted blacks, gentle blur at the edges.</p>
+  </section>
+
+  <section class="lineup wrap" id="lineup">
+    <div class="kicker">The Lineup</div>
+    <h2>Four machines, one idea.</h2>
+    <div class="cards">
+      <button class="card" type="button" data-year="1977" aria-pressed="true">
+        <div class="cy">1977</div><div class="cm">Instant One</div>
+        <p class="cd">The print is the product. Photography you can hold, trade and stick on a fridge.</p>
+      </button>
+      <button class="card" type="button" data-year="1989" aria-pressed="false">
+        <div class="cy">1989</div><div class="cm">Zoom 70</div>
+        <p class="cd">A motorised zoom, an eager flash and film that loads itself. Built for birthdays and beaches.</p>
+      </button>
+      <button class="card" type="button" data-year="2004" aria-pressed="false">
+        <div class="cy">2004</div><div class="cm">Pixel 410</div>
+        <p class="cd">Four megapixels and a screen on the back. Shoot, review, delete, shoot again — the lab is gone.</p>
+      </button>
+      <button class="card" type="button" data-year="2026" aria-pressed="false">
+        <div class="cy">2026</div><div class="cm">One X</div>
+        <p class="cd">A flagship that remembers every Obscura before it — all four house looks, developed in-camera.</p>
+      </button>
+    </div>
+  </section>
+
+  <section class="creed wrap">
+    <div class="kicker">The Obscura Creed</div>
+    <h2>What never changes.</h2>
+    <div class="creed-grid">
+      <div class="creed-item"><div class="n">01</div><h3>One button is enough</h3><p>Every Obscura can be used by someone holding it for the first time. Depth is there for those who go looking; it never blocks the first photograph.</p></div>
+      <div class="creed-item"><div class="n">02</div><h3>The look is the camera</h3><p>Film stock, flash, sensor, software — the character of the pictures is designed into the machine, not added later in an editor.</p></div>
+      <div class="creed-item"><div class="n">03</div><h3>Moments over manuals</h3><p>An Obscura is judged by the photographs people keep — on fridges, in albums, on lock screens — not by the length of its spec sheet.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="fb">OBSCURA</div>
+      <p>Built by Salman Khan · Peshawar, Pakistan — <a href="https://salmankhanllc.github.io/salman-khan-portfolio/">See more of my work</a></p>
+      <p>OBSCURA is a design concept. The cameras are imagined; the photographs are real.</p>
+    </div>
+    <div class="credits">
+      PHOTOGRAPHY VIA PEXELS<br>
+      Karol Carvalho · Nguyen Huy · Mihman Duganli<br>
+      Ivan Babydov · Francesco Ungaro<br>
+      Ketut Subiyanto · Johannes Plenio
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ERAS = {
+    "1977": {
+      img: "https://images.pexels.com/photos/2254356/pexels-photo-2254356.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      alt: "Hand holding a black instant camera with a rainbow stripe in dramatic window light",
+      tagType: "Instant film",
+      eraLine: "Act I — The Instant Age",
+      name: "Obscura Instant One",
+      tagline: "The party starts when the print slides out.",
+      story: "No lab, no waiting, no second chances. The Instant One turns a moment into an object in about a minute and a half — a warm, soft-edged print you can hand to the person standing next to you. Photography becomes a gift, not a file.",
+      lens: "106mm f/14 fixed-focus, single-element plastic",
+      capture: "Integral instant film — 10 prints per pack, develops in-hand",
+      key: "A photograph you can hold before the song ends",
+      body: "One button, a light sensor, and a rainbow stripe",
+      treatment: "<b>1977 — Warm instant-film look.</b> Honey highlights, lifted shadows and soft edges. The four photographs below are always the same; only the era developing them changes.",
+      look: "Current development: Instant warmth — sepia base, lifted blacks, gentle blur at the edges."
+    },
+    "1989": {
+      img: "https://images.pexels.com/photos/9196899/pexels-photo-9196899.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      alt: "Black zoom compact film camera with pop-up flash resting outdoors among green leaves",
+      tagType: "35mm film",
+      eraLine: "Act II — The Point-and-Shoot Age",
+      name: "Obscura Zoom 70",
+      tagline: "Point. Shoot. The flash does the rest.",
+      story: "The Zoom 70 is the camera that lived in a jacket pocket through the whole holiday. A motor winds the film, the zoom reaches across the beach, and the flash fires whether you asked it to or not. Every frame comes back loud, bright and unapologetic.",
+      lens: "38–70mm f/4.5–6.7 power zoom, autofocus",
+      capture: "35mm colour film — DX-coded, auto load, wind and rewind",
+      key: "Pop-up auto flash and a zoom that finds the group photo",
+      body: "Sliding clamshell cover — pocket-safe, holiday-proof",
+      treatment: "<b>1989 — Flash-pop colour.</b> Hard light, saturated reds and greens pushed a stop too far. The four photographs below are always the same; only the era developing them changes.",
+      look: "Current development: Flash-pop — maximum saturation, punchy contrast, colours turned up loud."
+    },
+    "2004": {
+      img: "https://images.pexels.com/photos/33416262/pexels-photo-33416262.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      alt: "Small silver digital compact camera resting on a leather bag by the sea at sunset",
+      tagType: "Digital compact",
+      eraLine: "Act III — The Early Digital Age",
+      name: "Obscura Pixel 410",
+      tagline: "Four megapixels. Zero waiting for the lab.",
+      story: "The Pixel 410 puts a screen where the guessing used to be. Shoot, glance at the back, delete the blink, shoot again. Photographs stop being precious and start being plentiful — and a whole generation learns photography by instant feedback.",
+      lens: "3x optical zoom, 35–105mm equivalent, f/2.8–4.9",
+      capture: "4.0 megapixel 1/1.8-inch CCD — SD card, a few hundred frames per card",
+      key: "1.8-inch rear LCD — review every shot the second you take it",
+      body: "Silver alloy shell, pocket-thin, charged by cradle",
+      treatment: "<b>2004 — Early digital look.</b> A cool white-balance cast, crisp over-sharpened edges and bright LCD-preview exposure. The four photographs below are always the same; only the era developing them changes.",
+      look: "Current development: Early digital — cool cast, extra contrast, edges sharpened hard."
+    },
+    "2026": {
+      img: "https://images.pexels.com/photos/7789074/pexels-photo-7789074.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      alt: "Modern black mirrorless camera body and prime lens seen from above on a yellow background",
+      tagType: "Mirrorless flagship",
+      eraLine: "Act IV — The Era Engine Age",
+      name: "Obscura One X",
+      tagline: "Every decade of Obscura, in one body.",
+      story: "The One X is a modern flagship with a memory. Its Era Engine develops every frame four ways — instant warmth, flash-pop colour, early-digital snap or clean modern truth — and lets you pick the decade after you press the shutter. The camera finally keeps all of its past lives.",
+      lens: "28mm f/1.8 fixed prime with computational depth mapping",
+      capture: "26 megapixel stacked BSI sensor — RAW and developed JPEG side by side",
+      key: "Era Engine — all four house looks, rendered in-camera, after the shot",
+      body: "Magnesium shell, two dials, one button more than 1977 — on purpose",
+      treatment: "<b>2026 — Clean modern look.</b> True colour, deep dynamic range, nothing added and nothing hidden. The four photographs below are always the same; only the era developing them changes.",
+      look: "Current development: Clean modern — neutral colour, full detail, no filter standing in the way."
+    }
+  };
+
+  var heroFrame = document.getElementById("heroFrame");
+  var heroImg = document.getElementById("heroImg");
+  var panel = document.getElementById("modelPanel");
+  var current = "1977";
+
+  // Preload the other hero photographs so switching feels instant.
+  Object.keys(ERAS).forEach(function(y){
+    var im = new Image(); im.src = ERAS[y].img;
+  });
+
+  function setEra(year){
+    var era = ERAS[year];
+    if(!era || year === current && document.body.getAttribute("data-era") === year) { /* still sync UI below */ }
+    if(!era) return;
+    current = year;
+    heroFrame.classList.add("swap");
+    panel.classList.add("swap");
+    setTimeout(function(){
+      document.body.setAttribute("data-era", year);
+      heroImg.src = era.img;
+      heroImg.alt = era.alt;
+      document.getElementById("tagYear").textContent = year;
+      document.getElementById("tagType").textContent = era.tagType;
+      document.getElementById("eraLine").textContent = era.eraLine;
+      document.getElementById("modelName").textContent = era.name;
+      document.getElementById("tagline").textContent = era.tagline;
+      document.getElementById("story").textContent = era.story;
+      document.getElementById("specLens").textContent = era.lens;
+      document.getElementById("specCapture").textContent = era.capture;
+      document.getElementById("specKey").textContent = era.key;
+      document.getElementById("specBody").textContent = era.body;
+      document.getElementById("treatment").innerHTML = era.treatment;
+      document.getElementById("lookNote").textContent = era.look;
+      heroFrame.classList.remove("swap");
+      panel.classList.remove("swap");
+    }, 220);
+    document.querySelectorAll("[data-year]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-year") === year ? "true" : "false");
+    });
+    if(history.replaceState) history.replaceState(null, "", "#" + year);
+  }
+
+  document.querySelectorAll("[data-year]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      setEra(btn.getAttribute("data-year"));
+      if(btn.classList.contains("card")){
+        document.getElementById("stage").scrollIntoView({behavior:"smooth", block:"center"});
+      }
+    });
+  });
+
+  var start = (location.hash || "").replace("#", "");
+  if(ERAS[start] && start !== "1977"){ setEra(start); }
+})();
+</script>
+</body>
+</html>
